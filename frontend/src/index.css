@@ -18,7 +18,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --text: #d4d4d8;
     --text-h: #fafafa;
     --text-dim: #a1a1aa;
@@ -29,6 +29,20 @@
     --accent-bg: rgba(167, 139, 250, 0.15);
     --danger: #f87171;
   }
+}
+
+/* Explicit choice (via the theme toggle, persisted in localStorage) wins
+   over the OS preference in both directions -- see useTheme.ts. */
+:root[data-theme="dark"] {
+  --text: #d4d4d8;
+  --text-h: #fafafa;
+  --text-dim: #a1a1aa;
+  --bg: #18181b;
+  --bg-alt: #27272a;
+  --border: #3f3f46;
+  --accent: #a78bfa;
+  --accent-bg: rgba(167, 139, 250, 0.15);
+  --danger: #f87171;
 }
 
 * {
@@ -59,6 +73,20 @@ h1 {
 h2 {
   font-size: 20px;
   margin: 0 0 16px;
+}
+
+.app-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.theme-toggle {
+  flex-shrink: 0;
+  padding: 8px 10px;
+  font-size: 16px;
+  line-height: 1;
 }
 
 nav {

@@ -26,8 +26,12 @@ services:
       dockerfile: Dockerfile
     restart: unless-stopped
     environment:
-      DATABASE_URL: postgresql+psycopg2://speech_to_text:speech_to_text@db:5432/speech_to_text
-      WHISPER_MODEL_SIZE: ${WHISPER_MODEL_SIZE:-medium}
+      - DATABASE_URL=postgresql+psycopg2://speech_to_text:speech_to_text@db:5432/speech_to_text
+      # No default here on purpose: if unset on the host, this key is simply
+      # absent from the container's env, so backend/app/stt.py's own
+      # WHISPER_MODEL_SIZE default is the one real source of truth instead
+      # of a second hardcoded value that has to be kept in sync by hand.
+      - WHISPER_MODEL_SIZE
     ports:
       - "8000:8000"
     depends_on:
